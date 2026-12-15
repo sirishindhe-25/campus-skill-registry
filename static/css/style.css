@@ -1,0 +1,41 @@
+:root{--navy:#14264b;--blue:#3559a6;--ink:#1e293b;--muted:#64748b;--line:#e5eaf2}
+body{background:#f7f9fc;color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+.site-nav{background:var(--navy);padding:14px 0}.brand-accent{color:#a99fff}.navbar-brand{letter-spacing:-.4px}
+.hero{background:linear-gradient(120deg,#14264b,#304d87);color:white;overflow:hidden}.hero p{color:#dbe5f7;max-width:650px}.eyebrow{font-size:.72rem;font-weight:800;letter-spacing:1.5px;color:#6d63d9}.hero .eyebrow{color:#bcb5ff}.text-highlight{color:#bcb5ff}.hero-panel{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);padding:28px;border-radius:22px}.hero-icon{font-size:3rem;color:#c7c1ff}
+.btn-primary{background:#4b55bd;border-color:#4b55bd}.btn-primary:hover{background:#39439e;border-color:#39439e}
+.stat-card,.content-card,.form-card,.filter-panel{background:white;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 5px 20px rgba(25,45,80,.035)}
+.stat-card{display:flex;flex-direction:column;gap:4px}.stat-card span{color:var(--muted);font-size:.9rem}.stat-card strong{font-size:2rem;color:var(--navy)}
+.section-title{font-size:2rem;font-weight:800;letter-spacing:-.8px;margin:4px 0 10px}.skill-card{display:flex;flex-direction:column;gap:6px;background:white;border:1px solid var(--line);border-radius:15px;padding:18px;text-decoration:none;color:var(--ink);height:100%;transition:.2s}.skill-card:hover,.student-card:hover{transform:translateY(-3px);box-shadow:0 10px 25px rgba(25,45,80,.08)}.skill-card span{color:var(--muted);font-size:.85rem}
+.form-wrap{max-width:620px;margin:10px auto}.form-card{padding:30px}.form-card.wide{max-width:720px}.form-control,.form-select{padding:.7rem .85rem;border-color:#dce3ee}.form-control:focus,.form-select:focus{border-color:#8d8be8;box-shadow:0 0 0 .2rem rgba(105,100,210,.12)}
+.skill-tag{display:inline-block;background:#eeefff;color:#4d4a9d;border-radius:50px;padding:5px 10px;font-size:.78rem;margin:3px 3px 3px 0}.skill-picker{display:flex;flex-wrap:wrap;gap:8px}.skill-option{border:1px solid var(--line);border-radius:30px;padding:7px 12px;font-size:.9rem}
+.student-card{display:flex;gap:14px;padding:18px;background:white;border:1px solid var(--line);border-radius:16px;text-decoration:none;color:inherit;height:100%;transition:.2s}.avatar{width:48px;height:48px;flex:0 0 48px;border-radius:15px;background:#e8e8ff;color:#4b4b9e;display:grid;place-items:center;font-size:1.3rem;font-weight:800}.avatar-lg{width:68px;height:68px;font-size:1.8rem}.student-card h5{font-weight:750;margin-bottom:4px}.student-card p{color:var(--muted);font-size:.85rem;margin-bottom:8px}.student-card-body{min-width:0}.list-entry{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.list-entry:last-child{border:0}.empty-state{background:white;border:1px dashed #cbd5e1;border-radius:16px;padding:28px;text-align:center;color:var(--muted)}.footer{border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}.progress{height:8px;background:#eef0f7}.progress-bar{background:#716bd0}
+
+/* ---- A P S College of Engineering branding ---- */
+.brand{display:flex;align-items:center;gap:12px;padding:0}
+.logo-badge{display:inline-grid;place-items:center;background:#fff;border-radius:50%;width:46px;height:46px;flex:0 0 46px;overflow:hidden;box-shadow:0 0 0 2px rgba(255,255,255,.25)}
+.logo-badge img{width:88%;height:88%;object-fit:contain}
+.logo-badge-sm{width:42px;height:42px;flex-basis:42px;box-shadow:0 0 0 1px var(--line)}
+.logo-badge-lg{width:72px;height:72px;flex-basis:72px}
+.brand-text{display:flex;flex-direction:column;line-height:1.15}.brand-text strong{font-size:.95rem;letter-spacing:.2px}.brand-text small{font-size:.72rem;color:#bcc7e3;font-weight:400}
+.hero-photo{background:linear-gradient(110deg,rgba(20,38,75,.93) 30%,rgba(20,38,75,.55)),url('../img/campus-aerial.jpg') center/cover}
+.hero-address{color:#dbe5f7}
+.campus-strip{display:flex;align-items:center;gap:20px;background:#fff;border:1px solid var(--line);overflow:hidden}.campus-strip img{width:min(320px,40%);align-self:stretch;object-fit:cover}.campus-strip div{padding:18px 18px 18px 0}
+.footer strong{font-size:.95rem}
+/* two login pages */
+.login-shell{display:grid;grid-template-columns:1fr 1fr;max-width:900px;margin:10px auto;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#fff;box-shadow:0 8px 30px rgba(25,45,80,.08)}
+.login-side{background-size:cover;background-position:center;color:#fff;padding:32px;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;min-height:420px}.login-side h2{font-size:1.25rem;font-weight:800;margin:0}.login-side p{margin:0;color:#e3eaf8;font-size:.9rem}
+.login-form{border:0;border-radius:0;box-shadow:none;padding:34px}
+.btn-prof{background:#0f766e;border-color:#0f766e;color:#fff}.btn-prof:hover{background:#0b5f58;border-color:#0b5f58;color:#fff}
+.form-prof .form-control:focus,.form-prof .form-select:focus{border-color:#2aa198;box-shadow:0 0 0 .2rem rgba(15,118,110,.13)}
+.portal-card{display:block;background:#fff;border:1px solid var(--line);border-top:5px solid #4b55bd;border-radius:16px;padding:28px;text-decoration:none;color:var(--ink);height:100%;transition:.2s}.portal-card:hover{transform:translateY(-3px);box-shadow:0 10px 25px rgba(25,45,80,.08)}.portal-card h3{font-size:1.3rem;font-weight:800}.portal-card p{color:var(--muted);margin:0}.portal-prof{border-top-color:#0f766e}
+/* team builder */
+.team-cta{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;background:#e9f5f3;border:1px solid #bfe3de;border-radius:18px;padding:22px}
+.team-card{background:#fff;border:1px solid var(--line);border-left:5px solid #0f766e;border-radius:16px;padding:20px;height:100%;break-inside:avoid}
+.team-card header{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.team-card .progress-bar{background:#0f766e}
+.member{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--line)}.member-body{min-width:0}
+.avatar-sm{width:36px;height:36px;flex-basis:36px;border-radius:11px;font-size:1rem}
+.badge-lead{background:#fff3cd;color:#7a5b00;font-weight:600}
+.min-w-0{min-width:0}
+@media (max-width:767px){.login-shell{grid-template-columns:1fr}.login-side{min-height:170px}.campus-strip{flex-direction:column;align-items:stretch}.campus-strip img{width:100%;height:150px}.campus-strip div{padding:0 18px 18px}}
+@media print{.site-nav,.footer,.no-print,.alert-dismissible .btn-close{display:none!important}body{background:#fff}.team-card{box-shadow:none}}

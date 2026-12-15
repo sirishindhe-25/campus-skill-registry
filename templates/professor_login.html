@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block title %}Professor Login | {{ college_name }}{% endblock %}{% block content %}
+<div class="login-shell"><aside class="login-side" style="background-image:linear-gradient(rgba(14,60,58,.55),rgba(14,60,58,.88)),url('{{ url_for('static', filename='img/campus-aerial.jpg') }}')">
+<span class="logo-badge logo-badge-lg"><img src="{{ url_for('static', filename='img/apsce-logo.jpg') }}" alt=""></span><h2>{{ college_name }}</h2><p>Faculty portal</p></aside>
+<div class="form-card login-form form-prof"><h1 class="h2 fw-bold">Professor login</h1><p class="text-muted">Sign in with your faculty email address.</p>
+<form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><label class="form-label">Email</label><input class="form-control mb-3" type="email" name="email" required autofocus>
+<label class="form-label">Password</label><input class="form-control mb-2" type="password" name="password" required>
+<div class="text-end mb-4"><a class="small" href="{{ url_for('forgot_password', role='professor') }}">Forgot password?</a></div>
+<button class="btn btn-prof w-100 btn-lg">Login</button></form>
+<p class="small text-center mt-3 mb-1">New faculty member? <a href="{{ url_for('professor_register') }}">Create a professor account</a></p>
+<p class="small text-center mb-0">Are you a student? <a href="{{ url_for('student_login') }}">Student login</a></p></div></div>
+{% endblock %}

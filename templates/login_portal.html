@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}Login | {{ college_name }}{% endblock %}{% block content %}
+<div class="text-center mb-4"><h1 class="section-title">Choose how you want to log in</h1></div>
+<div class="row g-4 justify-content-center">
+<div class="col-md-5"><a class="portal-card" href="{{ url_for('student_login') }}"><h3>Student login</h3><p>Update your skills, add projects and upload certificates.</p></a></div>
+<div class="col-md-5"><a class="portal-card portal-prof" href="{{ url_for('professor_login') }}"><h3>Professor login</h3><p>View student skills and build hackathon teams.</p></a></div></div>
+{% endblock %}

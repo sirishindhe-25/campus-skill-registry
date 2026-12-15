@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block title %}Register | Campus Skills{% endblock %}{% block content %}
+<div class="form-wrap"><div class="form-card"><h1 class="h2 fw-bold">Create student account</h1><p class="text-muted">Your private contact details are not shown in the public directory.</p>
+<form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label class="form-label">Full name</label><input class="form-control mb-3" name="name" required maxlength="100">
+<label class="form-label">USN</label><input class="form-control mb-3 text-uppercase" name="usn" required maxlength="20">
+<label class="form-label">College email</label><input class="form-control mb-3" type="email" name="email" required>
+<div class="row"><div class="col-md-7"><label class="form-label">Branch</label><select class="form-select mb-3" name="branch" required><option value="">Choose branch</option>{% for b in branches %}<option>{{ b }}</option>{% endfor %}</select></div>
+<div class="col-md-5"><label class="form-label">Year</label><select class="form-select mb-3" name="year" required><option value="">Choose year</option>{% for y in years %}<option>{{ y }}</option>{% endfor %}</select></div></div>
+<label class="form-label">Password (minimum 8 characters)</label><input class="form-control mb-3" type="password" name="password" minlength="8" required>
+<label class="form-label">Confirm password</label><input class="form-control mb-4" type="password" name="confirm_password" required>
+<button class="btn btn-primary w-100 btn-lg">Create account</button></form><p class="small text-center mt-3 mb-0">Already registered? <a href="{{ url_for('student_login') }}">Student login</a></p></div></div>
+{% endblock %}

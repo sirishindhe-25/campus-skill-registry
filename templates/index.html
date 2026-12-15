@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block content %}
+<section class="hero hero-photo rounded-4 p-4 p-lg-5 mb-4"><div class="row align-items-center g-4"><div class="col-lg-8">
+<div class="d-flex align-items-center gap-3 mb-3"><span class="logo-badge logo-badge-lg"><img src="{{ url_for('static', filename='img/apsce-logo.jpg') }}" alt="{{ college_name }} logo"></span>
+<div><div class="fw-bold fs-5">{{ college_name }}</div><div class="small hero-address">{{ college_address }}</div></div></div>
+<h1 class="display-5 fw-bold mt-2">Know what your campus can build.</h1>
+<p class="lead mt-3">Students record their skills, projects and certificates in one place. Professors use that registry to form balanced hackathon teams.</p>
+<div class="d-flex flex-wrap gap-2 mt-4"><a class="btn btn-light btn-lg" href="{{ url_for('student_login') }}">Student login</a><a class="btn btn-outline-light btn-lg" href="{{ url_for('professor_login') }}">Professor login</a><a class="btn btn-link text-white align-self-center" href="{{ url_for('register') }}">New student? Create profile</a></div></div>
+<div class="col-lg-4"><div class="hero-panel"><h5>For hackathons</h5><p class="mb-0">Pick a team size and get teams that combine front-end, back-end, AI, design and leadership, with similar strength across teams.</p></div></div></div></section>
+<div class="row g-3 mb-5"><div class="col-md-6"><div class="stat-card"><span>Registered students</span><strong>{{ total_students }}</strong></div></div><div class="col-md-6"><div class="stat-card"><span>Skills in registry</span><strong>{{ total_skills }}</strong></div></div></div>
+<div class="d-flex justify-content-between align-items-end mb-3"><div><h2 class="section-title mb-0">Popular skills</h2></div><a href="{{ url_for('students') }}">Browse directory</a></div>
+<div class="row g-3">{% for name,total in popular %}<div class="col-6 col-md-3"><a class="skill-card" href="{{ url_for('students', skill=name) }}"><strong>{{ name }}</strong><span>{{ total }} student(s)</span></a></div>{% else %}<div class="col-12"><div class="empty-state">No skills added yet. Register and add the first skill.</div></div>{% endfor %}</div>
+<section class="campus-strip rounded-4 mt-5"><img src="{{ url_for('static', filename='img/admin-block.jpg') }}" alt="Administrative block of {{ college_name }}"><div><h3 class="h4 mb-1">{{ college_name }}</h3><p class="mb-0">{{ college_address }}</p></div></section>
+{% endblock %}

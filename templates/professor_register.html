@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block title %}Professor sign-up | {{ college_name }}{% endblock %}{% block content %}
+<div class="form-wrap"><div class="form-card form-prof"><h1 class="h2 fw-bold">Create professor account</h1>
+{% if not enabled %}<div class="alert alert-info mt-3">Professor sign-up is switched off. Ask the system administrator to create your account, or to set <code>PROFESSOR_ACCESS_CODE</code> in the <code>.env</code> file.</div>
+{% else %}<p class="text-muted">You need the faculty access code from the administration office.</p>
+<form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label class="form-label">Full name</label><input class="form-control mb-3" name="name" required maxlength="100">
+<label class="form-label">Faculty email</label><input class="form-control mb-3" type="email" name="email" required>
+<label class="form-label">Department</label><select class="form-select mb-3" name="department" required><option value="">Choose department</option>{% for d in departments %}<option>{{ d }}</option>{% endfor %}</select>
+<label class="form-label">Password (minimum 8 characters)</label><input class="form-control mb-3" type="password" name="password" minlength="8" required>
+<label class="form-label">Confirm password</label><input class="form-control mb-3" type="password" name="confirm_password" required>
+<label class="form-label">Faculty access code</label><input class="form-control mb-4" type="password" name="access_code" required autocomplete="off">
+<button class="btn btn-prof w-100 btn-lg">Create account</button></form>{% endif %}
+<p class="small text-center mt-3 mb-0">Already registered? <a href="{{ url_for('professor_login') }}">Professor login</a></p></div></div>
+{% endblock %}

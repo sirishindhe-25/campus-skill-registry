@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}{{ student.name }} | {{ college_name }}{% endblock %}{% block content %}
+<a href="{{ url_for('students') }}">← Back to directory</a><div class="content-card mt-3">
+<div class="d-flex align-items-center gap-3 mb-4"><div class="avatar avatar-lg">{{ student.name[:1]|upper }}</div><div><h1 class="h2 mb-1">{{ student.name }}</h1><p class="text-muted mb-0">{{ student.branch }}, {{ student.year }}</p></div></div>
+<h4>About</h4><p>{{ student.bio or 'This student has not added a bio yet.' }}</p><h4 class="mt-4">Skills</h4>{% for s in student.skills %}<span class="skill-tag">{{ s.name }}</span>{% else %}<p class="text-muted">No skills listed.</p>{% endfor %}
+<h4 class="mt-4">Projects</h4>{% for p in student.projects %}<div class="border rounded-3 p-3 mb-2"><b>{{ p.title }}</b><p class="mb-1">{{ p.description }}</p><small class="text-muted">{{ p.technologies }}</small></div>{% else %}<p class="text-muted">No projects listed.</p>{% endfor %}
+<h4 class="mt-4">Certificates</h4>{% for c in student.certifications %}<p class="mb-2">{{ c.title }}{% if c.issuer %} — {{ c.issuer }}{% endif %}{% if can_see_files and c.file_name %} <a class="small ms-2" href="{{ url_for('view_certificate', cert_id=c.id) }}" target="_blank" rel="noopener">View uploaded copy</a>{% elif c.file_name %} <span class="badge text-bg-light">Copy on file</span>{% endif %}</p>{% else %}<p class="text-muted">No certificates listed.</p>{% endfor %}
+<p class="small text-muted mt-4 mb-0">Private contact information and USN are not displayed publicly. Certificate files are visible only to the student and professors.</p></div>
+{% endblock %}

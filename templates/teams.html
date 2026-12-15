@@ -1,0 +1,24 @@
+{% extends "base.html" %}{% block title %}Hackathon Team Builder | {{ college_name }}{% endblock %}{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-3"><div><h1 class="section-title mb-1">Hackathon team builder</h1>
+<p class="text-muted mb-0">Teams are formed from the students' registered skills, projects and certificates.</p></div>
+{% if teams %}<div class="d-flex gap-2 no-print"><button class="btn btn-outline-secondary" type="button" onclick="window.print()">Print</button><a class="btn btn-outline-primary" href="{{ url_for('export_teams_csv', size=size, seed=seed, branch=branch, year=year, skip_empty=1 if skip_empty else 0) }}">Export CSV</a></div>{% endif %}</div>
+<form class="filter-panel row g-2 align-items-end mb-4 no-print" method="get">
+<div class="col-6 col-md-2"><label class="form-label small">Team size</label><select class="form-select" name="size">{% for n in range(2,7) %}<option value="{{ n }}" {% if size==n %}selected{% endif %}>{{ n }} members</option>{% endfor %}</select></div>
+<div class="col-6 col-md-3"><label class="form-label small">Branch</label><select class="form-select" name="branch"><option value="">All branches</option>{% for b in branches %}<option {% if branch==b %}selected{% endif %}>{{ b }}</option>{% endfor %}</select></div>
+<div class="col-6 col-md-2"><label class="form-label small">Year</label><select class="form-select" name="year"><option value="">All years</option>{% for y in years %}<option {% if year==y %}selected{% endif %}>{{ y }}</option>{% endfor %}</select></div>
+<div class="col-6 col-md-3"><div class="form-check mt-4"><input class="form-check-input" type="checkbox" name="skip_empty" value="1" id="skipEmpty" {% if skip_empty %}checked{% endif %}><label class="form-check-label small" for="skipEmpty">Leave out students with no skills</label></div></div>
+<div class="col-12 col-md-2 d-grid"><button class="btn btn-prof">Build teams</button></div></form>
+{% if not teams %}<div class="empty-state">Not enough students match these filters to form teams (at least 2 needed).</div>
+{% else %}
+<div class="alert alert-light border"><b>{{ teams|length }}</b> teams from <b>{{ pool_size }}</b> students.
+{% if no_skills %}<span class="text-warning-emphasis"> {{ no_skills }} student(s) have not added skills yet, so their role is a guess. Ask them to update their profile.</span>{% endif %}
+<a class="ms-2 no-print" href="{{ url_for('team_builder', size=size, seed=seed+1, branch=branch, year=year, skip_empty=1 if skip_empty else 0) }}">Try a different grouping</a></div>
+<div class="row g-4">{% for t in teams %}<div class="col-lg-6"><section class="team-card"><header><h3 class="h5 mb-0">Team {{ t.number }}</h3><span class="small text-muted">{{ t.members|length }} members, strength {{ t.avg_strength }}/10</span></header>
+<div class="coverage mb-2"><span class="small">Skill areas covered: <b>{{ t.covered_key }}/6</b> key areas</span><div class="progress mt-1"><div class="progress-bar" style="width: {{ t.covered_key / 6 * 100 }}%"></div></div></div>
+{% for m in t.members %}<div class="member"><div class="avatar avatar-sm">{{ m.name[:1]|upper }}</div><div class="member-body"><div><a href="{{ url_for('student_detail', user_id=m.id) }}">{{ m.name }}</a>{% if m.is_lead %} <span class="badge badge-lead">Suggested lead</span>{% endif %}</div>
+<div class="small text-muted">{{ m.usn }}, {{ m.branch }}, {{ m.year }}</div><div class="small"><b>Role:</b> {{ m.focus }}</div>
+<div>{% for s in m.skills[:6] %}<span class="skill-tag">{{ s }}</span>{% else %}<span class="small text-muted">No skills added</span>{% endfor %}</div></div></div>{% endfor %}
+{% if t.missing %}<p class="small mt-2 mb-0 text-muted"><b>Not covered:</b> {{ t.missing|join(', ') }}</p>{% else %}<p class="small mt-2 mb-0 text-success"><b>All key areas covered.</b></p>{% endif %}
+</section></div>{% endfor %}</div>
+<p class="small text-muted mt-4">How it works: the first member of each team is a strong anchor; everyone else is placed to add new skill areas and a different branch or year, then pairs are swapped until the teams are as balanced as possible. Strength = skills + 2 × projects + 2 × uploaded certificates, scaled to 10.</p>
+{% endif %}{% endblock %}

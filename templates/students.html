@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}Student Directory | Campus Skills{% endblock %}{% block content %}
+<span class="eyebrow">CAMPUS COMMUNITY</span><h1 class="section-title">Student directory</h1><p class="text-muted">Discover students by name, branch or skill.</p>
+<form class="filter-panel row g-2 mb-4" method="get"><div class="col-md-5"><input class="form-control" name="q" value="{{ q }}" placeholder="Search student or branch"></div>
+<div class="col-md-3"><select class="form-select" name="branch"><option value="">All branches</option>{% for b in branches %}<option value="{{ b }}" {% if branch==b %}selected{% endif %}>{{ b }}</option>{% endfor %}</select></div>
+<div class="col-md-3"><input class="form-control" name="skill" value="{{ skill }}" placeholder="Search skill"></div><div class="col-md-1 d-grid"><button class="btn btn-primary">Go</button></div></form>
+<div class="row g-3">{% for student in students %}<div class="col-md-6 col-lg-4"><a class="student-card" href="{{ url_for('student_detail',user_id=student.id) }}"><div class="avatar">{{ student.name[:1]|upper }}</div><div class="student-card-body"><h5>{{ student.name }}</h5><p>{{ student.branch }} · {{ student.year }}</p>{% for s in student.skills[:4] %}<span class="skill-tag">{{ s.name }}</span>{% endfor %}</div></a></div>{% else %}<div class="col-12"><div class="empty-state">No matching profiles found. Try a different search.</div></div>{% endfor %}</div>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}Edit Profile | Campus Skills{% endblock %}{% block content %}
+<div class="form-wrap"><div class="form-card wide"><span class="eyebrow">YOUR PROFILE</span><h1 class="h2 fw-bold">Edit your details</h1>
+<form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><label class="form-label">Full name</label><input class="form-control mb-3" name="name" value="{{ current_user.name }}" required>
+<div class="row"><div class="col-md-7"><label class="form-label">Branch</label><select class="form-select mb-3" name="branch">{% for b in branches %}<option value="{{ b }}" {% if current_user.branch==b %}selected{% endif %}>{{ b }}</option>{% endfor %}</select></div><div class="col-md-5"><label class="form-label">Year</label><select class="form-select mb-3" name="year">{% for y in years %}<option {% if current_user.year==y %}selected{% endif %}>{{ y }}</option>{% endfor %}</select></div></div>
+<label class="form-label">About me</label><textarea class="form-control mb-3" name="bio" rows="3" maxlength="500">{{ current_user.bio }}</textarea><label class="form-label">Select skills or add a new one</label>
+<div class="skill-picker mb-3">{% for skill in all_skills %}<label class="skill-option"><input type="checkbox" name="skills" value="{{ skill.name }}" {% if skill in current_user.skills %}checked{% endif %}> {{ skill.name }}</label>{% endfor %}</div>
+<div class="input-group mb-4"><input class="form-control" id="newSkill" placeholder="Type a skill name"><button class="btn btn-outline-primary" type="button" id="addSkill">Add skill</button></div>
+<p class="small text-muted">New skills are saved when you submit this form. Skills are currently categorized as Technical by default.</p><button class="btn btn-primary btn-lg w-100">Save profile</button></form></div></div>
+{% endblock %}
